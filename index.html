@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Comercial Retail · Ventas 2024–2026</title>
+<link rel="stylesheet" href="/styles.css"></head><body>
+<div id="login" class="hidden"><form class="lbox" id="lform" autocomplete="on">
+<h1>Dashboard Comercial Retail</h1><p>Ingrese con su usuario para ver las ventas.</p>
+<label for="lemail">Correo</label><input id="lemail" type="email" autocomplete="username" required>
+<label for="lpass">Contraseña</label><input id="lpass" type="password" autocomplete="current-password" required>
+<button class="btn" id="lbtn" type="submit">INGRESAR</button><div class="lerr" id="lerr"></div></form></div>
+<div id="app" class="hidden">
+<header><div><h1>Dashboard Comercial Retail · Comité de Gerentes</h1><p>Ventas 2024 · 2025 · 2026 — Total, mismas tiendas y marcas · <span id="src"></span></p></div>
+<div class="hb"><span class="who" id="who"></span><button class="btn sec" id="print">Imprimir / PDF</button><button class="btn" id="load">CARGAR / ACTUALIZAR EXCEL</button><input type="file" id="file" accept=".xlsx,.xls,.xlsm" hidden><button class="btn sec" id="logout">Salir</button></div></header>
+<div id="msg"></div>
+<main>
+<section class="filters">
+<div class="fg"><label>Año</label><div class="chips" id="fy"></div></div>
+<div class="fg"><label>Mes</label><div class="chips" id="fm"></div></div>
+<div class="fg"><label>Marca</label><select id="fb"></select></div>
+<div class="fg"><label>Tienda</label><select id="ft"></select></div>
+<div class="fg chk"><label><input type="checkbox" id="fe"> Solo periodo equivalente (hasta el corte)</label></div>
+<button class="lk" id="reset">Restablecer filtros</button>
+</section>
+<div id="banner"></div>
+<section class="kg" id="kpis"></section>
+<nav class="tabs" id="tabs"></nav>
+<div id="view"></div>
+</main>
+<footer>Datos almacenados en Supabase · acceso con inicio de sesión · los cambios quedan en el historial de auditoría.</footer>
+</div>
+<div id="modal" class="hidden"></div>
+<script src="/vendor/xlsx.full.min.js"></script>
+<script src="/vendor/chart.umd.js"></script>
+<script src="/js/parse.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/mapa.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/app.js"></script>
+</body></html>

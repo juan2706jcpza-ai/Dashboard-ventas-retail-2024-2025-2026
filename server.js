@@ -77,7 +77,11 @@ app.post('/api/auth/login', loginLimit, wrap(async (req, res) => {
   const email = str(req.body.email, 200).toLowerCase(), password = typeof req.body.password === 'string' ? req.body.password : '';
   if (!EMAIL_RE.test(email) || !password) throw new HttpError(400, 'Ingrese correo y contraseña.');
   const { data, error } = await anon().auth.signInWithPassword({ email, password });
-  if (error || !data?.session) throw new HttpError(401, 'Correo o contraseña incorrectos.');
+  if (error || !data?.session) {
+    console.warn('Login fallido:', email, error ? `${error.status} ${error.code || ''} ${error.message}` : 'sin sesión');
+    if (!error || error.code === 'invalid_credentials' || error.status === 400) throw new HttpError(401, 'Correo o contraseña incorrectos.');
+    throw new HttpError(502, 'No se pudo validar el acceso con la base de datos. Intente de nuevo en un minuto.');
+  }
   const p = await perfilDe(data.user.id);
   if (!p || !p.activo) throw new HttpError(403, 'Usuario sin acceso. Contacte al administrador.');
   res.json({ access_token: data.session.access_token, refresh_token: data.session.refresh_token, perfil: p });
@@ -276,7 +280,14 @@ app.use((err, _req, res, _next) => {
 // ---------- administrador inicial ----------
 async function ensureAdmin() {
   const { data: ex } = await db.from('perfiles').select('id').eq('rol', 'admin').limit(1);
-  if (ex && ex.length) return;
+  if (ex && ex.length) {
+    // Recuperación: con RESET_ADMIN_PASSWORD=true y un ADMIN_PASSWORD nuevo se restablece la clave del administrador.
+    if (process.env.RESET_ADMIN_PASSWORD === 'true' && ADMIN_PASSWORD.length >= 10) {
+      const { error } = await db.auth.admin.updateUserById(ex[0].id, { password: ADMIN_PASSWORD, email_confirm: true });
+      console.log(error ? 'No se pudo restablecer la contraseña: ' + error.message : 'Contraseña del administrador restablecida. Quite RESET_ADMIN_PASSWORD.');
+    }
+    return;
+  }
   if (!ADMIN_EMAIL || ADMIN_PASSWORD.length < 10) { console.warn('No hay administrador: defina ADMIN_EMAIL y ADMIN_PASSWORD (mín. 10 caracteres).'); return; }
   let uid;
   const created = await db.auth.admin.createUser({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD, email_confirm: true });

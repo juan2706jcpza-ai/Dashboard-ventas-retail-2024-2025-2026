@@ -1,10 +1,10 @@
 {
   "name": "dashboard-ventas-retail",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dashboard comercial retail 2024-2026 con base de datos Supabase",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=22" },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
     "dotenv": "^16.4.5",

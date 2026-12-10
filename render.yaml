@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: dashboard-ventas-retail
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SUPABASE_URL
+        value: https://uldycgjteezavzeywhit.supabase.co
+      - key: SUPABASE_ANON_KEY
+        value: sb_publishable_wkEGqONPbD5I0WsNRFIB8Q_GEthGQj1
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        value: juancarlos.peralta@forus.pe
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAX_LECTORES
+        value: "5"

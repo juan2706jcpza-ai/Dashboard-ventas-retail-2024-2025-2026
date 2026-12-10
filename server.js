@@ -270,7 +270,22 @@ app.use('/api/admin', admin);
 
 // ---------- estáticos y errores ----------
 app.use('/api', (_q, _r, next) => next(new HttpError(404, 'Ruta no encontrada.')));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: 'index.html' }));
+const fs = require('fs');
+const PUB = path.join(__dirname, 'public');
+if (fs.existsSync(path.join(PUB, 'index.html'))) {
+  app.use(express.static(PUB, { maxAge: '1h', index: 'index.html' }));
+} else {
+  // Estructura plana (todos los archivos en la raíz del repositorio): se sirven SOLO estos archivos, nunca el resto.
+  const MAP = {
+    '/': 'index.html', '/index.html': 'index.html', '/styles.css': 'styles.css',
+    '/js/parse.js': 'parse.js', '/js/api.js': 'api.js', '/js/mapa.js': 'mapa.js', '/js/admin.js': 'admin.js', '/js/app.js': 'app.js',
+    '/vendor/xlsx.full.min.js': 'xlsx.full.min.js', '/vendor/chart.umd.js': 'chart.umd.js',
+    '/data/peru_departamentos.geojson': 'peru_departamentos.geojson'
+  };
+  Object.values(MAP).forEach(f => { if (!fs.existsSync(path.join(__dirname, f))) console.warn('Falta el archivo del sitio:', f); });
+  app.get(Object.keys(MAP), (req, res) => res.sendFile(path.join(__dirname, MAP[req.path]), { maxAge: '5m' }));
+  console.log('Sirviendo el sitio desde la raíz del repositorio (estructura plana).');
+}
 app.use((err, _req, res, _next) => {
   const e = err instanceof HttpError ? err : (err.type === 'entity.too.large' ? new HttpError(413, 'Archivo demasiado grande.') : new HttpError(500, 'Error interno.'));
   if (e.status === 500) console.error(err);

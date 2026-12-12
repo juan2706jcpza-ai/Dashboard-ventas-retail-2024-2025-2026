@@ -60,11 +60,12 @@ async function drawMap(cur, total, metric) {
   });
   const val = k => metric === 'peso' ? (total > 0 ? (cur.o[k] || 0) / total : 0) : (cur.o[k] || 0);
   const mx = Math.max(...feats.map(f => val(f.c)), 1e-9);
-  const col = v => { const t = Math.sqrt(Math.max(v, 0) / mx), a = [232, 240, 251], b = [11, 42, 91]; return 'rgb(' + a.map((z, i) => Math.round(z + (b[i] - z) * t)).join(',') + ')'; };
+  const dk = document.documentElement.dataset.theme === 'dark';
+  const col = v => { const t = Math.sqrt(Math.max(v, 0) / mx), a = dk ? [38, 56, 94] : [232, 240, 251], b = dk ? [143, 186, 255] : [11, 42, 91]; return 'rgb(' + a.map((z, i) => Math.round(z + (b[i] - z) * t)).join(',') + ')'; };
   svg.setAttribute('viewBox', [x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8].join(' '));
   svg.innerHTML = feats.map(f => {
     const v = cur.o[f.c] || 0, tip = DEP_NOM[f.c] + ': ' + fmt(v) + ' (' + pc(total > 0 ? v / total : null) + ')';
-    return '<path d="' + f.d + '" fill-rule="evenodd" fill="' + (v > 0 ? col(val(f.c)) : '#eef1f5') + '"><title>' + tip + '</title></path>';
+    return '<path d="' + f.d + '" fill-rule="evenodd" style="fill:' + (v > 0 ? col(val(f.c)) : 'var(--mapnone)') + '"><title>' + tip + '</title></path>';
   }).join('') + feats.filter(f => total > 0 && (cur.o[f.c] || 0) / total >= 0.03).map(f =>
     '<text x="' + f.ctr[0].toFixed(1) + '" y="' + f.ctr[1].toFixed(1) + '" text-anchor="middle">' + DEP_NOM[f.c] + ' ' + (cur.o[f.c] / total * 100).toFixed(0) + '%</text>').join('');
 }

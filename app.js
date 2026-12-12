@@ -212,8 +212,23 @@ function renderEmpty(){
   const t=S.tab==='adm'&&isAdmin()?Admin.tab():{h:'<div class="card"><p>Aún no hay datos cargados. '+(isAdmin()?'Use “CARGAR / ACTUALIZAR EXCEL”.':'Solicite al administrador la carga inicial.')+'</p></div>'};
   $('view').innerHTML=(isAdmin()?'<div class="card"><p>Aún no hay datos cargados. Use “CARGAR / ACTUALIZAR EXCEL” (formato en el archivo de carga inicial).</p></div>':'')+t.h;if(t.a)t.a();
 }
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+function applyChartTheme(){
+  const d=isDark();
+  Chart.defaults.color=d?'#c5d1e3':'#666';Chart.defaults.borderColor=d?'#2c3a58':'rgba(0,0,0,0.1)';
+  Chart.defaults.elements.arc.borderColor=d?'#18223a':'#fff';
+  PAL[0]=d?'#8fbaff':'#0b2a5b';YC[0]=d?'#6b7c99':'#a9b8cf';YC[2]=d?'#b8d3ff':'#0b2a5b';
+}
+function syncThemeBtns(){const t=isDark()?'☀️ Claro':'🌙 Oscuro';['theme','theme2'].forEach(i=>{const b=$(i);if(b)b.textContent=t})}
+function setTheme(t){
+  if(t==='dark')document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  try{localStorage.setItem('theme',t)}catch(e){}
+  syncThemeBtns();if(D&&ME)render();
+}
+['theme','theme2'].forEach(i=>{$(i).onclick=()=>setTheme(isDark()?'light':'dark')});syncThemeBtns();
 function render(){
   try{
+    applyChartTheme();
     if(EMPTY){renderEmpty();return}
     ui();const C=calc();document.body.classList.toggle('adm',S.tab==='adm');
     $('banner').innerHTML=banner(C);$('kpis').innerHTML=kpis(C);

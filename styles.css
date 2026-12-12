@@ -95,3 +95,38 @@ table.adm tr.off td{opacity:.5}
 .lerr:not(:empty){padding:10px 12px;max-height:120px}
 .lhelp{margin:18px 0 0;font-size:.78rem;color:#7a8aa0;text-align:center;line-height:1.5}
 @media(max-width:860px){.lwrap{grid-template-columns:1fr}.lhero{padding:30px 22px}.lhero h1{font-size:1.7rem}.lfeat,.lbrands{display:none}.lsub{margin-bottom:0}.lpanel{padding:20px 14px 40px;margin-top:-18px}}
+
+/* ===== Modo oscuro ===== */
+.ltheme{position:fixed;top:14px;right:16px;z-index:5;border:1px solid #ffffff55;background:#0b2a5bcc;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.82rem;cursor:pointer;backdrop-filter:blur(4px)}
+:root{--mapnone:#eef1f5}
+html[data-theme=dark]{color-scheme:dark;--bg:#0e1522;--card:#18223a;--tx:#e5ecf6;--mu:#9aa9bf;--bd:#2c3a58;--navy:#9cc2ff;--blue:#6aa6ff;--pos:#34d399;--neg:#ff7a8a;--mapnone:#27334f}
+html[data-theme=dark] body{background:var(--bg);color:var(--tx)}
+html[data-theme=dark] .chip{background:#1e2a45;color:var(--tx)}
+html[data-theme=dark] .chip.on,html[data-theme=dark] .kv .bn{background:#2f5fb5;border-color:#2f5fb5;color:#fff}
+html[data-theme=dark] select,html[data-theme=dark] .frm input,html[data-theme=dark] .frm select,html[data-theme=dark] .adm-in,html[data-theme=dark] .mini2{background:#1e2a45;color:var(--tx);border-color:var(--bd)}
+html[data-theme=dark] th{background:#1e2a45}
+html[data-theme=dark] td{border-bottom-color:#25314d}
+html[data-theme=dark] tr:hover td{background:#1c2845}
+html[data-theme=dark] #banner{background:#1b2a4a}
+html[data-theme=dark] .bwc{background:#1c2742}
+html[data-theme=dark] .msg.ok,html[data-theme=dark] .tag.ok{background:#12372a;color:#6ee7b7}
+html[data-theme=dark] .msg.err,html[data-theme=dark] .tag.no{background:#41202a;color:#ffb3bd}
+html[data-theme=dark] .msg.info,html[data-theme=dark] .tag.in{background:#1b2f55;color:#a8c8ff}
+html[data-theme=dark] .msg.warn,html[data-theme=dark] .tag.wa{background:#443417;color:#ffd58a}
+html[data-theme=dark] .btn.gr{background:#2a3858;color:#dbe6f7}
+html[data-theme=dark] .mbox{background:var(--card);color:var(--tx)}
+html[data-theme=dark] .mbox pre{background:#1e2a45}
+html[data-theme=dark] #mapsvg path{stroke:#0e1522}
+html[data-theme=dark] #mapsvg text{fill:#e5ecf6;stroke:#0e1522}
+html[data-theme=dark] .leg i{background:linear-gradient(90deg,#26385e,#8fbaff)}
+html[data-theme=dark] #login{background:#0e1522}
+html[data-theme=dark] .lcard{background:var(--card);border-color:var(--bd);box-shadow:0 12px 40px #0008}
+html[data-theme=dark] .lcard h2{color:#e5ecf6}
+html[data-theme=dark] .lmut,html[data-theme=dark] .lhelp{color:#9aa9bf}
+html[data-theme=dark] .lcard label{color:#b7c4d9}
+html[data-theme=dark] .lfield{background:#1e2a45;border-color:#34456a}
+html[data-theme=dark] .lfield:focus-within{background:#223153}
+html[data-theme=dark] .lfield input{color:#e5ecf6}
+html[data-theme=dark] .lerr{background:#41202a;color:#ffb3bd}
+html[data-theme=dark] .leye{color:#8fbaff}
+@media print{.ltheme{display:none}}
